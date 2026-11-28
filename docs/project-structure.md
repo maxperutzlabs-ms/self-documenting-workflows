@@ -126,6 +126,8 @@ All content of the `data/` directory should be treated as immutable. If multiple
 > *"Don't ever edit your raw data. Especially not manually. And especially not in Excel."*
 > <br> - Cookiecutter Data Science
 
+To look at tables in Excel without risking changes to them, we use [**xlsxpress**](https://github.com/maxperutzlabs-ms/xlsxpress). It converts `.csv`, `.tsv`, `.txt` and `.parquet` files into a separate Excel workbook, leaves the original file untouched, and keeps values such as gene names or IDs with leading zeros as text instead of letting Excel convert them.
+
 Updates should only be made if the pipeline has to be re-run with different parameters. If manual editing is unavoidable, leave the original file completely untouched. Create a copy with a distinct suffix like `_manual-edit` and document the reason for the manual editing.
 
 The code in the notebooks should move `processed/` data through a pipeline to `post_processed/`. You shouldn't have to run all of the post-processing steps every time you want to make a new analysis or figure. Instead, create a new notebook that imports data from the `post_processed/` directory and writes the desired output to the `analyzed/` directory.

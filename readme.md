@@ -22,7 +22,7 @@ We invite you to open an issue or start a discussion to share how your facility 
 - [Input Files and Search](#input-files-and-search): FASTA management and raw file conventions
 - [Data Analysis](#data-analysis): Notebook based workflows for post-processing, quality control, and reporting
 - [Reporting and Documentation](#reporting-and-documentation): Guidelines for writing reports and documentation
-- [Examples of Internal Tools](#examples-of-internal-tools): Tools we are using that automate repetitive setup and reporting tasks
+- [Examples of Internal Tools](#examples-of-internal-tools): Tools we are using that automate repetitive setup, inspection, and reporting tasks
 
 ## Project Structure
 
@@ -132,7 +132,7 @@ The narrative documentation in the Excel **Overview Tab** must contain the follo
 
 ## Examples of Internal Tools
 
-We operationalize our guidelines with targeted tools that automate repetitive setup and reporting tasks. Below are some examples of the tools we use in our facility.
+We operationalize our guidelines with targeted tools that automate repetitive setup, inspection, and reporting tasks. Below are some examples of the tools we use in our facility.
 
 ### Project Creation Tool
 
@@ -146,3 +146,9 @@ Interactive HTML report for comparing TIC and BPC traces across runs from Thermo
 
 
 <img src="https://raw.githubusercontent.com/maxperutzlabs-ms/rawtrace-qc/media/docs/screenshots/report-pairwise-v1.png" alt="rawtrace-qc report, pairwise view" width="600">
+
+### Opening Tables Safely in Excel
+
+Opens `.csv`, `.tsv`, `.txt` and `.parquet` files in Excel, directly from the File Explorer context menu, without changing their values: gene names are not turned into dates and IDs keep their leading zeros. The tool, [**xlsxpress**](https://github.com/maxperutzlabs-ms/xlsxpress), writes a separate workbook and never modifies the original file.
+
+<img src="https://raw.githubusercontent.com/maxperutzlabs-ms/xlsxpress/media/docs/screenshots/context-menu-open-demo.gif" alt="Opening a TSV file in Excel with xlsxpress from the File Explorer context menu" width="600">
