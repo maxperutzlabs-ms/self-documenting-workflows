@@ -67,7 +67,7 @@ Refer to the [FASTA guidelines](docs/fasta-guidelines.md) for database acquisiti
 
 To avoid redundant storage of raw data while maintaining complete traceability:
 
-- **Server Archival**: Instrument .raw files are backed up to a central server, with checksums recorded and validated after transfer.
+- **Server Archival**: Raw instrument files (Thermo .raw files, Bruker .d folders) are backed up to a central server, with checksums recorded and validated after transfer.
 - **Independent Archiving**: Project folders are archived independently of the primary raw file repository. To avoid raw data duplication, raw files are omitted from the project archive.
 - **Metadata Table**: An automatically generated metadata table is placed in `data/raw/`, recording the exact raw files used in the project and their order of acquisition.
 
@@ -113,9 +113,10 @@ An analysis report should enable anyone outside the project to understand the ex
 
 1. **Initial Notes in `README.md`**: Operators document preliminary observations, rationale, and notes directly in the project `README.md` during data inspection, recording any immediate insights, questions, or hypotheses that arise.
 2. **QC Evaluation & Sanity Checks**:
-  - Inspect all notebook-generated QC plots. Document any unexpected deviations and investigate root causes if unclear.
-  - Confirm that overall technical quality is sufficient to address the experimental question.
-  - Perform experimental sanity checks (e.g., presence of expected interactors, positive controls, or quantitative trends).
+   - Inspect the TIC and BPC traces of all runs with `rawtrace-qc` to spot failed injections, spray issues, or deviating runs before trusting downstream results.
+   - Inspect all notebook-generated QC plots. Document any unexpected deviations and investigate root causes if unclear.
+   - Confirm that overall technical quality is sufficient to address the experimental question.
+   - Perform experimental sanity checks (e.g., presence of expected interactors, positive controls, or quantitative trends).
 3. **Excel Deliverable**: Generate the final report in `reports/` using the automatically created Excel file from `xlsxreport`, QC plots from the notebook, and a narrative summary of the analysis.
 
 ### Excel Report 
@@ -139,9 +140,9 @@ Automatically creates a standardized project directory structure.
 
 <img src="docs/assets/project-structure-creation-demo.gif" width="600">
 
-### TIC HTML Report
+### Raw File QC Report
 
-Interactive HTML report for inspecting TIC traces from raw MS data, generated using our `rawtrace-qc` tool (currently in development).
+Interactive HTML report for comparing TIC and BPC traces across runs from Thermo and Bruker raw data, generated using our [**rawtrace-qc**](https://github.com/maxperutzlabs-ms/rawtrace-qc) tool.
 
 
-<img src="docs/assets/tic-report_2-trace-example.png" width="600">
+<img src="https://raw.githubusercontent.com/maxperutzlabs-ms/rawtrace-qc/media/docs/screenshots/report-pairwise-v1.png" alt="rawtrace-qc report, pairwise view" width="600">

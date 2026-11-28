@@ -8,11 +8,12 @@ Our workflow for processing and analyzing mass spectrometry data shares core pri
 **Our Workflow**
 
 1) Acquire raw MS data
-2) Process raw MS data using search engines
-3) Post-process search engine results to generate structured, ready-to-analyze data
-4) Perform quality control and explore the results
-5) _Optional: Conduct additional analysis_
-6) Create a summary report and communicate the results
+2) Check raw MS data quality by inspecting TIC and BPC traces
+3) Process raw MS data using search engines
+4) Post-process search engine results to generate structured, ready-to-analyze data
+5) Perform quality control and explore the results
+6) _Optional: Conduct additional analysis_
+7) Create a summary report and communicate the results
 
 **Guiding Principle**
 
