@@ -95,13 +95,13 @@ Analysis notebooks are built around a single `config` block located at the very 
 
 - **Simple Configuration**: For standard runs, operators only need to modify parameters in the top `config` block—making execution as straightforward as setting parameters in a GUI.
 - **Full Flexibility**: Beneath the configuration block, the entire processing pipeline remains fully accessible code. Operators can intervene at any step, adjust algorithms, or append custom exploratory scripts when non-standard processing is required.
-- **Available Templates**: We maintain dedicated notebook templates for common mass spectrometry workflows, including protein-level LFQ (DDA and DIA), pilot experiments, PTM site-level analysis, and TMT quantification.
+- **Available Templates**: We maintain dedicated notebook templates for common mass spectrometry workflows, including protein-level LFQ (DDA and DIA), pilot experiments, PTM site-level analysis, and TMT quantification. The templates are version-controlled as percent-format Python scripts (`# %%`), which are easy to compare and review, while projects use them as Jupyter Notebooks.
 
 ### Core Facility Libraries
 
 Our notebook templates rely on custom, in-house Python libraries to enforce data standardization, robust post-processing, quality control, and consistent output formatting:
 
-- [**msreport**](https://github.com/hollenstein/msreport): Converts primary search engine outputs (e.g., FragPipe, Spectronaut) into standardized tables and provides core algorithms for aggregation, normalization, imputation, statistical testing, and QC visualization.
+- [**msreport**](https://github.com/hollenstein/msreport): Converts primary search engine outputs (e.g., MaxQuant, FragPipe, Spectronaut) into standardized tables and provides core algorithms for aggregation, normalization, imputation, statistical testing, and QC visualization.
 - [**xlsxreport**](https://github.com/hollenstein/xlsxreport): Programmatically transforms data matrices into well-formatted, multi-tab Excel workbooks ready for end-user delivery or use as supplementary tables.
 - [**profasta**](https://github.com/hollenstein/profasta): Utility library for importing, manipulating, and validating sequence entries and headers across FASTA databases.
 

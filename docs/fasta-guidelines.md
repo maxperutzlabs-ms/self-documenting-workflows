@@ -152,6 +152,14 @@ For a proximity-labeling experiment, the expressed protein may be a construct su
 
 The protein name therefore provides additional documentation of what the sequence represents, while the identifier and gene name remain convenient for use in analysis and reporting.
 
+## Contaminants database
+
+We maintain a central contaminants FASTA file on [GitHub](https://github.com/maxperutzlabs-ms/perutz-ms-contaminants) that we add to our database searches. Each release is versioned as `contaminants_YYYY_NN.fasta`, the accessions are prefixed with `contam_` to mark them as contaminants, and released versions are never edited, so every project can name the exact contaminants database it used.
+
+## Validating FASTA files
+
+Before a FASTA file is used in a search, we check that all headers can be parsed in the UniProtKB format, that identifiers are unique, and that headers contain only ASCII characters, which some software tools cannot handle otherwise. We do this with our Python library [profasta](https://github.com/hollenstein/profasta), as in the validation script of the [contaminants repository](https://github.com/maxperutzlabs-ms/perutz-ms-contaminants).
+
 ## Related resources
 
 - [UniProt FASTA header documentation](https://www.uniprot.org/help/fasta-headers)
